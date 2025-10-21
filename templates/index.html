@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <title>Income Predictor</title>
+    <style>
+    :root{
+        --bg-1: #f4f7fb;
+        --bg-2: #e9eef9;
+        --card: #ffffff;
+        --primary: #007bff;
+        --success: #28a745;
+        --muted: #6c757d;
+        --text: #212529;
+        --input-bg: #f6f8fb;
+        --radius: 10px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+        margin:0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+        color:var(--text);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:40px;
+    }
+    main{
+        width:100%;
+        max-width:980px;
+        background:var(--card);
+        border-radius: calc(var(--radius) + 4px);
+        box-shadow: 0 10px 30px rgba(20,30,60,0.10);
+        padding:36px;
+        transition:transform .12s ease;
+    }
+
+    h1{
+        margin:0 0 18px;
+        font-size:28px;
+        text-align:center;
+        color:var(--primary);
+        letter-spacing:.2px;
+    }
+    form{
+        display:grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap:14px;
+        align-items:start;
+    }
+    label{
+        display:block;
+        font-size:13px;
+        color:var(--muted);
+        margin-bottom:6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select{
+        width:100%;
+        padding:10px 12px;
+        border:1px solid #e1e6f0;
+        background:var(--input-bg);
+        border-radius:8px;
+        font-size:14px;
+        color:var(--text);
+        transition:box-shadow .12s ease, border-color .12s ease;
+    }
+
+    select{
+        -webkit-appearance:none;
+        -moz-appearance:none;
+        appearance:none;
+        background-image:
+            linear-gradient(45deg, transparent 50%, #666 50%),
+            linear-gradient(135deg, #666 50%, transparent 50%);
+        background-position: calc(100% - 14px) calc(1em + 2px), calc(100% - 9px) calc(1em + 2px);
+        background-size:6px 6px, 6px 6px;
+        background-repeat:no-repeat;
+        padding-right:38px;
+    }
+    input:focus, select:focus{
+        outline:none;
+        border-color:var(--primary);
+        box-shadow:0 0 0 6px rgba(0,123,255,0.06);
+    }
+    button[type="submit"]{
+        grid-column:1 / -1;
+        background:var(--primary);
+        color:#fff;
+        border:none;
+        padding:12px 16px;
+        font-size:16px;
+        border-radius:12px;
+        cursor:pointer;
+        transition:background .12s ease, transform .06s ease;
+    }
+
+    button[type="submit"]:hover{background:#0069d9; transform:translateY(-1px)}
+    button[type="submit"]:active{transform:translateY(0)}
+
+    h2{
+        grid-column:1 / -1;
+        margin-top:20px;
+        text-align:center;
+        color:var(--success);
+        font-weight:600;
+    }
+
+    @media (max-width:720px){
+        main{padding:22px}
+        h1{font-size:22px}
+        form{grid-template-columns:1fr; gap:12px}
+        button[type="submit"]{font-size:15px}
+    }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Income Predictor</h1>
+
+        <form action="/submit" method="POST">
+
+            <label for="age">Age</label>
+            <input type="number" name="age" id="age" placeholder="Age">
+
+            <label for="workclass">Work Class</label>
+            <select name="workclass" id="workclass">
+                <option value="Private">Private</option>
+                <option value="Self-emp-not-inc">Self-emp-not-inc</option>
+                <option value="Self-emp-inc">Self-emp-inc</option>
+                <option value="Federal-gov">Federal-gov</option>
+                <option value="Local-gov">Local-gov</option>
+                <option value="State-gov">State-gov</option>
+                <option value="Never-worked">Never-worked</option>
+                <option value="Without-pay">Without-pay</option>
+            </select>
+
+            <label for="fnlwgt">Final Weight</label>
+            <input type="text" name="fnlwgt" id="fnlwgt" placeholder="Final Weight">
+
+            <label for="education_num">Education Number</label>
+            <select name="education_num" id="education_num">
+                <option value="1">1 - preschool</option>
+                <option value="2">2 - 1st-4th</option>
+                <option value="3">3 - 5th-6th</option>
+                <option value="4">4 - 7th-8th</option>
+                <option value="5">5 - 9th</option>
+                <option value="6">6 - 10th</option>
+                <option value="7">7 - 11th</option>
+                <option value="8">8 - 12th</option>
+                <option value="9">9 - HS-grad</option>
+                <option value="10">10 - Some-college</option>
+                <option value="11">11 - Assoc-voc</option>
+                <option value="12">12 - Assoc-acdm</option>
+                <option value="13">13 - Bachelors</option>
+                <option value="14">14 - Masters</option>
+                <option value="15">15 - Prof-school</option>
+                <option value="16">16 - Doctorate</option>
+            </select>
+
+            <label for="marital_status">Marital Status</label>
+            <select name="marital_status" id="marital_status">
+                <option value="Widowed">Widowed</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Separated">Separated</option>
+                <option value="Never-married">Never-married</option>
+                <option value="Married-civ-spouse">Married-civ-spouse</option>
+                <option value="Married-spouse-absent">Married-spouse-absent</option>
+                <option value="Married-AF-spouse">Married-AF-spouse</option>
+            </select>
+
+            <label for="occupation">Occupation</label>
+            <select name="occupation" id="occupation">
+                <option value="Tech-support">Tech-support</option>
+                <option value="Craft-repair">Craft-repair</option>
+                <option value="Other-service">Other-service</option>
+                <option value="Sales">Sales</option>
+                <option value="Exec-managerial">Exec-managerial</option>
+                <option value="Prof-specialty">Prof-specialty</option>
+                <option value="Handlers-cleaners">Handlers-cleaners</option>
+                <option value="Machine-op-inspct">Machine-op-inspct</option>
+                <option value="Adm-clerical">Adm-clerical</option>
+                <option value="Farming-fishing">Farming-fishing</option>
+                <option value="Transport-moving">Transport-moving</option>
+                <option value="Priv-house-serv">Priv-house-serv</option>
+                <option value="Protective-serv">Protective-serv</option>
+                <option value="Armed-Forces">Armed-Forces</option>
+            </select>
+
+            <label for="relationship">Relationship</label>
+            <select name="relationship" id="relationship">
+                <option value="Wife">Wife</option>
+                <option value="Husband">Husband</option>
+                <option value="Not-in-family">Not-in-family</option>
+                <option value="Own-child">Own-child</option>
+                <option value="Unmarried">Unmarried</option>
+                <option value="Other-relative">Other-relative</option>
+            </select>
+
+            <label for="race">Race</label>
+            <select name="race" id="race">
+                <option value="White">White</option>
+                <option value="Black">Black</option>
+                <option value="Asian-Pac-Islander">Asian-Pac-Islander</option>
+                <option value="Amer-Indian-Eskimo">Amer-Indian-Eskimo</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="sex">Sex</label>
+            <select name="sex" id="sex">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+            </select>
+
+            <label for="capital_gain">Capital Gain</label>
+            <input type="number" name="capital_gain" id="capital_gain" placeholder="Capital Gain">
+
+            <label for="capital_loss">Capital Loss</label>
+            <input type="number" name="capital_loss" id="capital_loss" placeholder="Capital Loss">
+
+            <label for="hours_per_week">Hours per Week</label>
+            <input type="number" name="hours_per_week" id="hours_per_week" placeholder="Hours per Week">
+
+            <label for="native">Native Country</label>
+            <select name="native" id="native">
+                <option value="United-States">United-States</option>
+                <option value="Cambodia">Cambodia</option>
+                <option value="England">England</option>
+                <option value="Puerto-Rico">Puerto-Rico</option>
+                <option value="Canada">Canada</option>
+                <option value="Germany">Germany</option>
+                <option value="Outlying-US(Guam-USVI-etc)">Outlying-US(Guam-USVI-etc)</option>
+                <option value="India">India</option>
+                <option value="Japan">Japan</option>
+                <option value="Greece">Greece</option>
+                <option value="South">South</option>
+                <option value="China">China</option>
+                <option value="Cuba">Cuba</option>
+                <option value="Iran">Iran</option>
+                <option value="Honduras">Honduras</option>
+                <option value="Philippines">Philippines</option>
+                <option value="Italy">Italy</option>
+                <option value="Poland">Poland</option>
+                <option value="Columbia">Columbia</option>
+                <option value="Taiwan">Taiwan</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Ecuador">Ecuador</option>
+                <option value="El-Salvador">El-Salvador</option>
+                <option value="France">France</option>
+                <option value="Dominican-Republic">Dominican-Republic</option>
+                <option value="Vietnam">Vietnam</option>
+                <option value="Mexico">Mexico</option>
+                <option value="Ireland">Ireland</option>
+                <option value="Portugal">Portugal</option>
+                <option value="Scotland">Scotland</option>
+                <option value="Hungary">Hungary</option>
+                <option value="Holand-Netherlands">Holand-Netherlands</option>
+            </select>
+
+            <button type="submit"> Predict Income </button>
+
+        </form>
+        
+        {% if result %}
+            <h2 style="text-align: center; margin-top: 20px; color: #28a745;">
+                Prediction: {{ result }}
+            </h2>
+        {% endif %}
+    </main>
+</body>
+</html>
