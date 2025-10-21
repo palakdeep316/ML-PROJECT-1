@@ -2,7 +2,7 @@ import pandas as pd
 from flask import Flask, render_template, request
 import pickle
 
-with open('/Users/palakdeep/Desktop/Probation/Probation-Project-25/Project_2/income_classifier_model.pkl', 'rb') as f:
+with open('income_classifier_model.pkl', 'rb') as f:
     ct, model = pickle.load(f)
 
 app = Flask(__name__)
